@@ -658,6 +658,17 @@
             font-family: "JetBrains Mono", monospace;
         }
 
+        #expertise .group p {
+            padding-left: 0;
+            padding-right: 0;
+            line-height: 1.65;
+        }
+
+        #expertise .group .flex.flex-wrap {
+            justify-content: flex-start;
+            margin-bottom: 0;
+        }
+
         #sdgs {
             order: 8;
             background: transparent;
@@ -1826,56 +1837,162 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="text-center group flex flex-col h-full">
-                        <div
-                            class="flex-1 bg-gradient-to-br from-cyan-50 to-sky-100/50 p-8 rounded-2xl mb-4 group-hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <svg class="w-16 h-16 text-cyan-600 mx-auto mb-4" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.83V8.064a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
-                                    </path>
-                                </svg>
-                                <div class="h-16 flex items-center justify-center mb-2">
-                                    <h3 class="text-xl font-bold text-slate-900 leading-tight">Geospatial Software Engineering</h3>
-                                </div>
-                                <p class="text-sm text-slate-600 mb-4 px-2">Designing spatial data platforms, mapping
-                                    applications, geospatial APIs, and automated remote-sensing workflows for agriculture
-                                    and environmental decision support.</p>
-                                <div class="flex flex-wrap justify-center gap-1.5 mb-6">
-                                    <span
-                                        class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">PostGIS</span>
-                                    <span
-                                        class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">GDAL</span>
-                                    <span
-                                        class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">QGIS</span>
-                                    <span
-                                        class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">OpenLayers</span>
-                                </div>
+                <div class="text-center group flex flex-col h-full">
+                    <div
+                        class="flex-1 bg-gradient-to-br from-cyan-50 to-sky-100/50 p-8 rounded-2xl mb-4 group-hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <svg class="w-16 h-16 text-cyan-600 mx-auto mb-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.83V8.064a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
+                                </path>
+                            </svg>
+                            <div class="h-16 flex items-center justify-center mb-2">
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">Geospatial Software Engineering</h3>
                             </div>
-                            <div class="space-y-3 mt-auto">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-sm text-slate-600">GIS & Spatial Databases</span>
-                                    <span class="text-sm font-bold text-cyan-600">94%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 rounded-full h-2">
-                                    <div class="bg-cyan-600 h-2 rounded-full" style="width: 94%"></div>
-                                </div>
-                                <div class="flex justify-between items-center mt-3">
-                                    <span class="text-sm text-slate-600">Remote Sensing Workflows</span>
-                                    <span class="text-sm font-bold text-cyan-600">92%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 rounded-full h-2">
-                                    <div class="bg-cyan-600 h-2 rounded-full" style="width: 92%"></div>
-                                </div>
-                                <div class="flex justify-between items-center mt-3">
-                                    <span class="text-sm text-slate-600">Web Mapping & Geospatial APIs</span>
-                                    <span class="text-sm font-bold text-cyan-600">91%</span>
-                                </div>
-                                <div class="w-full bg-slate-200 rounded-full h-2">
-                                    <div class="bg-cyan-600 h-2 rounded-full" style="width: 91%"></div>
-                                </div>
+                            <p class="text-sm text-slate-600 mb-4 px-2">Designing spatial data platforms, mapping
+                                applications, geospatial APIs, and automated remote-sensing workflows for agriculture
+                                and environmental decision support.</p>
+                            <div class="flex flex-wrap justify-center gap-1.5 mb-6">
+                                <span
+                                    class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">PostGIS</span>
+                                <span
+                                    class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">GDAL</span>
+                                <span
+                                    class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">QGIS</span>
+                                <span
+                                    class="bg-cyan-100/70 text-cyan-800 text-[10px] font-bold px-2 py-0.5 rounded border border-cyan-200">OpenLayers</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mt-auto">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-600">GIS & Spatial Databases</span>
+                                <span class="text-sm font-bold text-cyan-600">94%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-cyan-600 h-2 rounded-full" style="width: 94%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-sm text-slate-600">Remote Sensing Workflows</span>
+                                <span class="text-sm font-bold text-cyan-600">92%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-cyan-600 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-sm text-slate-600">Web Mapping & Geospatial APIs</span>
+                                <span class="text-sm font-bold text-cyan-600">91%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-cyan-600 h-2 rounded-full" style="width: 91%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center group flex flex-col h-full">
+                    <div
+                        class="flex-1 bg-gradient-to-br from-emerald-50 to-teal-100/50 p-8 rounded-2xl mb-4 group-hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <svg class="w-16 h-16 text-emerald-600 mx-auto mb-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8">
+                                </path>
+                            </svg>
+                            <div class="h-16 flex items-center justify-center mb-2">
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">UAVs, Drones &amp; Remote Sensing</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-4 px-2">Deploying autonomous aerial mapping, RTK-GNSS
+                                positioning, and multispectral crop health monitoring workflows across orchards and
+                                smallholder rice paddies.</p>
+                            <div class="flex flex-wrap justify-center gap-1.5 mb-6">
+                                <span
+                                    class="bg-emerald-100/70 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-200">Pix4D</span>
+                                <span
+                                    class="bg-emerald-100/70 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-200">ArduPilot</span>
+                                <span
+                                    class="bg-emerald-100/70 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-200">eMotion</span>
+                                <span
+                                    class="bg-emerald-100/70 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-200">RTK-GNSS</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mt-auto">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-600">UAV Mission Planning</span>
+                                <span class="text-sm font-bold text-emerald-600">93%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 93%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-sm text-slate-600">Photogrammetry &amp; Orthomosaics</span>
+                                <span class="text-sm font-bold text-emerald-600">91%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 91%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-sm text-slate-600">Multispectral Crop Analytics</span>
+                                <span class="text-sm font-bold text-emerald-600">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-emerald-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center group flex flex-col h-full">
+                    <div
+                        class="flex-1 bg-gradient-to-br from-slate-50 to-stone-100/60 p-8 rounded-2xl mb-4 group-hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <svg class="w-16 h-16 text-slate-700 mx-auto mb-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5">
+                                </path>
+                            </svg>
+                            <div class="h-16 flex items-center justify-center mb-2">
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">Mechatronics, CAD &amp; Modeling</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-4 px-2">Designing robotic manipulators, hydrostatic field
+                                platforms, custom PCBs, and system simulations—taking prototypes from 3D CAD to working
+                                field hardware.</p>
+                            <div class="flex flex-wrap justify-center gap-1.5 mb-6">
+                                <span
+                                    class="bg-slate-200/70 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-300">SolidWorks</span>
+                                <span
+                                    class="bg-slate-200/70 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-300">MATLAB</span>
+                                <span
+                                    class="bg-slate-200/70 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-300">PCB Design</span>
+                                <span
+                                    class="bg-slate-200/70 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-300">3D Printing</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mt-auto">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-slate-600">3D CAD &amp; Prototyping</span>
+                                <span class="text-sm font-bold text-slate-700">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-slate-700 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-sm text-slate-600">Engineering Simulation</span>
+                                <span class="text-sm font-bold text-slate-700">92%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-slate-700 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-3">
+                                <span class="text-sm text-slate-600">Robotic Control &amp; Mechatronics</span>
+                                <span class="text-sm font-bold text-slate-700">91%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-slate-700 h-2 rounded-full" style="width: 91%"></div>
                             </div>
                         </div>
                     </div>
