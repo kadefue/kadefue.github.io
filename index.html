@@ -319,10 +319,12 @@
 
         html {
             background: var(--paper);
+            overflow-x: clip;
         }
 
         body {
             color: var(--ink);
+            overflow-x: clip;
             background:
                 radial-gradient(circle at 92% 8%, rgba(203, 217, 200, 0.58), transparent 28rem),
                 linear-gradient(180deg, #faf9f5 0%, var(--paper) 48%, #eef1ea 100%);
@@ -367,11 +369,12 @@
 
         main {
             max-width: 84rem !important;
-            padding-top: 7.5rem !important;
-            padding-bottom: 7rem !important;
+            width: 100%;
+            padding-top: 6.75rem !important;
+            padding-bottom: 6rem !important;
             display: flex;
             flex-direction: column;
-            gap: 7rem;
+            gap: 5.5rem;
         }
 
         main > * + * {
@@ -380,10 +383,10 @@
 
         #welcome {
             order: 1;
-            min-height: 660px;
-            display: flex;
-            align-items: center;
-            padding: 3rem 0 4rem;
+            padding: clamp(1.75rem, 3.5vw, 3.25rem) !important;
+            background: rgba(255, 255, 255, 0.78) !important;
+            border: 1px solid var(--line) !important;
+            box-shadow: 0 24px 70px -48px rgba(23, 33, 27, 0.45) !important;
             isolation: isolate;
         }
 
@@ -391,141 +394,69 @@
             display: none;
         }
 
-        #welcome::before {
-            content: "ENGINEER / RESEARCHER / EDUCATOR";
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: #778179;
-            font: 700 0.68rem/1 "JetBrains Mono", monospace;
-            letter-spacing: 0.18em;
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-        }
-
-        #welcome > .relative.z-10 {
-            width: 100%;
-            display: grid !important;
-            grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.72fr);
-            gap: clamp(3rem, 7vw, 7rem);
-            align-items: center;
-        }
-
-        #welcome > .relative.z-10 > div:last-child {
-            order: 1;
-            text-align: left !important;
-        }
-
-        #welcome > .relative.z-10 > div:first-child {
-            order: 2;
-            width: 100%;
-            animation: none;
-        }
-
-        #welcome > .relative.z-10 > div:first-child > div {
-            width: min(100%, 470px) !important;
-            height: 570px !important;
-            margin-left: auto;
-        }
-
-        #welcome #image-slider {
-            border: 0 !important;
-            border-radius: 1.8rem !important;
-            box-shadow: 0 32px 80px -35px rgba(15, 47, 38, 0.55) !important;
-            transform: rotate(1.25deg);
-        }
-
-        #welcome #image-slider::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 62%, rgba(13, 34, 28, 0.35));
-            z-index: 10;
-            pointer-events: none;
-        }
-
         #welcome .slide-image {
-            border-radius: 1.8rem;
             object-position: center top;
-            filter: saturate(0.82) contrast(1.04);
-        }
-
-        #welcome > .relative.z-10 > div:first-child > div::after {
-            content: "Tanzania  ·  Working globally";
-            position: absolute;
-            right: -1.25rem;
-            bottom: -1.1rem;
-            padding: 0.75rem 1rem;
-            background: var(--forest);
-            color: #f8f6ef;
-            border-radius: 0.7rem;
-            font: 600 0.68rem/1 "JetBrains Mono", monospace;
-            letter-spacing: 0.08em;
-            z-index: 20;
         }
 
         #welcome h1 {
-            font-size: clamp(3rem, 5.8vw, 5.9rem) !important;
-            line-height: 0.94 !important;
-            letter-spacing: -0.065em !important;
+            font-size: clamp(2.15rem, 3.8vw, 3.5rem) !important;
+            line-height: 1.08 !important;
+            letter-spacing: -0.035em !important;
             color: var(--ink) !important;
-            margin-bottom: 1.75rem !important;
         }
 
         #welcome h1 span.text-indigo-600 {
             color: var(--forest) !important;
         }
 
-        #welcome h1 span.text-slate-600 {
-            display: block;
-            margin-top: 1.1rem;
-            color: #6a746d !important;
-            font: 500 clamp(0.8rem, 1vw, 1rem)/1.3 "JetBrains Mono", monospace;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        #welcome [data-i18n="hero.welcome"] {
+        #welcome .hero-badge {
             color: var(--forest);
             background: #e6ede3;
-            border: 1px solid #cbd9c8;
-            border-radius: 999px;
+            border-color: #cbd9c8;
             font-family: "JetBrains Mono", monospace;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.04em;
         }
 
-        #welcome p {
-            max-width: 43rem;
+        #welcome .hero-bio {
+            max-width: 42rem;
             color: #59645d;
-            font-size: 1.08rem !important;
-            line-height: 1.85;
+            font-size: 1.05rem;
+            line-height: 1.75;
         }
 
-        #welcome p span.text-indigo-600 {
-            color: var(--forest) !important;
-            background: transparent !important;
-            padding: 0 !important;
-            font-weight: 700;
+        #welcome .profile-detail-card {
+            background: rgba(245, 243, 236, 0.65);
+            border-color: var(--line);
+            box-shadow: none;
+        }
+
+        #welcome .pillar-chip {
+            background: #eef3ec;
+            border-color: #cbd9c8;
+            color: var(--forest);
         }
 
         #welcome .card-hover {
             border-radius: 999px;
-            padding: 0.95rem 1.35rem;
+            padding: 0.8rem 1.35rem;
             box-shadow: none;
         }
 
-        #welcome a[href="about.html"] {
+        #welcome a.card-hover[href="about.html"] {
             background: var(--forest);
+            color: #ffffff;
             box-shadow: 0 12px 28px -18px rgba(23, 63, 53, 0.9);
         }
 
-        #welcome a[href="research.html"] {
-            background: transparent;
-            border-color: #abb5ac;
+        #welcome a.card-hover[href="#field-story"] {
+            background: #1f5a4b;
+            color: #ffffff;
         }
 
-        #focus {
-            order: 4;
+        #welcome a.card-hover[href="cv.html"] {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #b7c2b9;
+            color: var(--ink);
         }
 
         #impact-metrics {
@@ -537,37 +468,12 @@
             gap: 0 !important;
         }
 
-        #impact-metrics > div {
-            background: transparent !important;
-            border: 0 !important;
-            border-right: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            padding: 1rem 1.5rem !important;
-            color: white;
-            transition: none;
-            transform: none !important;
-        }
-
-        #impact-metrics > div:last-child {
-            border-right: 0;
-        }
-
-        #impact-metrics > div > div:first-child {
-            color: #dce8d8;
-            font: 500 clamp(2rem, 4vw, 3.5rem)/1 "JetBrains Mono", monospace;
-            letter-spacing: -0.07em;
-        }
-
-        #impact-metrics > div > div:last-child {
-            color: #aeb9b1;
-            margin-top: 0.7rem;
-            font-size: 0.65rem;
-            letter-spacing: 0.12em;
+        #pillars {
+            order: 3;
         }
 
         #selected-work {
-            order: 3;
+            order: 4;
             min-height: 470px;
             display: flex;
             align-items: flex-end;
@@ -576,6 +482,10 @@
             background:
                 linear-gradient(90deg, rgba(12, 31, 25, 0.96), rgba(12, 31, 25, 0.72)),
                 url("drone_tech.jpg") center / cover !important;
+        }
+
+        #field-story {
+            order: 5;
         }
 
         #selected-work > div.relative {
@@ -604,6 +514,7 @@
         }
 
         #focus {
+            order: 6;
             background: transparent;
             border: 0;
             border-top: 1px solid var(--line);
@@ -650,8 +561,37 @@
             font: 400 1.5rem/1 "JetBrains Mono", monospace;
         }
 
+        #impact-metrics > div {
+            background: transparent !important;
+            border: 0 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 1rem 1.5rem !important;
+            color: white;
+            transition: none;
+            transform: none !important;
+        }
+
+        #impact-metrics > div:last-child {
+            border-right: 0;
+        }
+
+        #impact-metrics > div > div:first-child {
+            color: #dce8d8;
+            font: 500 clamp(2rem, 4vw, 3.5rem)/1 "JetBrains Mono", monospace;
+            letter-spacing: -0.07em;
+        }
+
+        #impact-metrics > div > div:last-child {
+            color: #aeb9b1;
+            margin-top: 0.7rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+        }
+
         #expertise {
-            order: 5;
+            order: 7;
             background: #e8ece4;
             border: 0;
             box-shadow: none;
@@ -719,7 +659,7 @@
         }
 
         #sdgs {
-            order: 6;
+            order: 8;
             background: transparent;
             border-top: 1px solid var(--line);
             border-radius: 0;
@@ -742,7 +682,7 @@
         }
 
         #news {
-            order: 7;
+            order: 9;
             background: transparent;
             border: 0;
             border-top: 1px solid var(--line);
@@ -763,7 +703,7 @@
         }
 
         #explore {
-            order: 8;
+            order: 10;
         }
 
         #explore > a {
@@ -800,48 +740,12 @@
 
         @media (max-width: 767px) {
             main {
-                gap: 4.5rem;
-                padding-top: 6.5rem !important;
+                gap: 4rem;
+                padding-top: 6rem !important;
             }
 
             #welcome {
-                min-height: auto;
-                padding: 1rem 0 0;
-            }
-
-            #welcome::before {
-                display: none;
-            }
-
-            #welcome > .relative.z-10 {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
-
-            #welcome > .relative.z-10 > div:first-child {
-                order: 1;
-            }
-
-            #welcome > .relative.z-10 > div:last-child {
-                order: 2;
-            }
-
-            #welcome > .relative.z-10 > div:first-child > div {
-                width: 100% !important;
-                height: 430px !important;
-            }
-
-            #welcome > .relative.z-10 > div:first-child > div::after {
-                right: 0.75rem;
-            }
-
-            #welcome h1 {
-                font-size: 3.45rem !important;
-            }
-
-            #welcome .flex-wrap {
-                align-items: stretch;
-                justify-content: flex-start !important;
+                padding: 1.5rem !important;
             }
 
             #impact-metrics > div {
@@ -854,7 +758,7 @@
             }
 
             #focus > .grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
 
             #focus > .grid > div {
@@ -868,7 +772,7 @@
             }
 
             #expertise > .grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
 
             #selected-work {
@@ -904,7 +808,7 @@
                             class="font-bold text-lg md:text-xl text-slate-900 tracking-tight hover:text-indigo-600 transition-colors">Dr.
                             Kadeghe Goodluck Fue</a>
                     </div>
-                    <div class="hidden md:flex space-x-3 lg:space-x-4 items-center">
+                    <div class="hidden lg:flex space-x-3 xl:space-x-4 items-center">
                         <a href="index.html" data-i18n="nav.home"
                             class="nav-link text-sm font-medium text-slate-600 hover:text-indigo-600 py-5 transition-colors border-b-2 border-transparent">Home</a>
                         <a href="about.html" data-i18n="nav.about"
@@ -945,7 +849,7 @@
                             </label>
                         </div>
                     </div>
-                    <div class="flex items-center md:hidden gap-4">
+                    <div class="flex items-center lg:hidden gap-4">
                         <!-- Language Switcher Mobile -->
                         <div class="flex items-center space-x-2">
                             <button onclick="changeLanguage('en')"
@@ -965,7 +869,7 @@
             </div>
 
             <div id="mobile-menu"
-                class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 shadow-xl absolute w-full left-0 right-0 z-50">
+                class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 shadow-xl absolute w-full left-0 right-0 z-50">
                 <div class="grid grid-cols-2 gap-3 p-4 max-w-lg mx-auto">
                     <a href="index.html" id="mobile-nav-index"
                         class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-100 bg-white text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-all duration-200 group">
@@ -1082,50 +986,50 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
                 <div class="lg:col-span-7 min-w-0 text-center lg:text-left space-y-6">
                     <div>
-                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 mb-4 text-xs font-semibold tracking-wide text-indigo-700 bg-indigo-50/90 border border-indigo-100 rounded-full">
+                        <div class="hero-badge inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 mb-4 text-xs font-semibold border rounded-full">
                             <span data-i18n="hero.welcome">Personal Portfolio</span>
-                            <span class="text-indigo-300">&bull;</span>
+                            <span class="opacity-40">&bull;</span>
                             <span>PhD (UGA)</span>
-                            <span class="text-indigo-300">&bull;</span>
+                            <span class="opacity-40">&bull;</span>
                             <span>Registered P.Eng (PE11382)</span>
                         </div>
                         <h1 class="hero-title font-extrabold text-slate-900 tracking-tight mb-3 leading-tight">
                             Dr. Kadeghe <span class="text-indigo-600">Goodluck Fue</span>
                         </h1>
-                        <p data-i18n="hero.role" class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <p data-i18n="hero.role" class="hero-bio text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
                             Senior Lecturer at Sokoine University of Agriculture (SUA) &amp; Registered Professional Engineer with 15+ years of experience uniting software systems, AI, and robotics with hands-on farmer field engagement.
                         </p>
                     </div>
 
                     <!-- Structured Profile Details -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto lg:mx-0">
-                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-3.5 border border-slate-200/80 shadow-sm">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Affiliation &amp; Role</div>
-                            <div class="text-sm font-semibold text-slate-800">Sokoine University of Agriculture (SUA)</div>
-                            <div class="text-xs text-slate-500 mt-0.5">Research &middot; Teaching &middot; Farmer Outreach</div>
+                        <div class="profile-detail-card rounded-xl p-3.5 border">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Affiliation &amp; Role</div>
+                            <div class="text-sm font-semibold text-slate-900">Sokoine University of Agriculture (SUA)</div>
+                            <div class="text-xs text-slate-600 mt-0.5">Research &middot; Teaching &middot; Farmer Outreach</div>
                         </div>
-                        <div class="bg-white/80 backdrop-blur-sm rounded-xl p-3.5 border border-slate-200/80 shadow-sm">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Labs &amp; Recognition</div>
-                            <div class="text-sm font-semibold text-slate-800">PI: EPAL &amp; YEESI Lab</div>
-                            <div class="text-xs text-emerald-700 font-medium mt-0.5">UNESCO-IRCAI AI Winner</div>
+                        <div class="profile-detail-card rounded-xl p-3.5 border">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Labs &amp; Recognition</div>
+                            <div class="text-sm font-semibold text-slate-900">PI: EPAL &amp; YEESI Lab</div>
+                            <div class="text-xs text-emerald-800 font-medium mt-0.5">UNESCO-IRCAI AI Winner</div>
                         </div>
                     </div>
 
                     <!-- Core Pillars -->
                     <div class="max-w-2xl mx-auto lg:mx-0">
-                        <div data-i18n="hero.description" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Core pillars:</div>
+                        <div data-i18n="hero.description" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Core pillars:</div>
                         <div class="flex flex-wrap gap-2 justify-center lg:justify-start">
-                            <span data-i18n="hero.precision_ag" class="px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-700">Precision Agriculture</span>
-                            <span data-i18n="hero.modeling" class="px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-700">Modeling &amp; Simulation</span>
-                            <span data-i18n="hero.geospatial" class="px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-700">Geospatial Software</span>
-                            <span data-i18n="hero.robotics" class="px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-700">Robotics</span>
-                            <span data-i18n="hero.ai" class="px-3 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-semibold text-indigo-700">AI</span>
+                            <span data-i18n="hero.precision_ag" class="pillar-chip px-3 py-1 rounded-lg border text-xs font-semibold">Precision Agriculture</span>
+                            <span data-i18n="hero.modeling" class="pillar-chip px-3 py-1 rounded-lg border text-xs font-semibold">Modeling &amp; Simulation</span>
+                            <span data-i18n="hero.geospatial" class="pillar-chip px-3 py-1 rounded-lg border text-xs font-semibold">Geospatial Software</span>
+                            <span data-i18n="hero.robotics" class="pillar-chip px-3 py-1 rounded-lg border text-xs font-semibold">Robotics</span>
+                            <span data-i18n="hero.ai" class="pillar-chip px-3 py-1 rounded-lg border text-xs font-semibold">AI</span>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-1">
                         <a href="about.html"
-                            class="card-hover bg-indigo-600 text-white px-5 py-3 rounded-xl hover:bg-indigo-700 transition-all font-semibold shadow-lg shadow-indigo-200 flex items-center gap-2 text-sm sm:text-base">
+                            class="card-hover bg-indigo-600 text-white px-5 py-3 rounded-xl transition-all font-semibold flex items-center gap-2 text-sm sm:text-base">
                             <span data-i18n="hero.more_about">Biography &amp; Credentials</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1133,7 +1037,7 @@
                             </svg>
                         </a>
                         <a href="#field-story"
-                            class="card-hover bg-emerald-600 text-white px-5 py-3 rounded-xl hover:bg-emerald-700 transition-all font-semibold shadow-lg shadow-emerald-200 flex items-center gap-2 text-sm sm:text-base">
+                            class="card-hover bg-emerald-600 text-white px-5 py-3 rounded-xl transition-all font-semibold flex items-center gap-2 text-sm sm:text-base">
                             <span>Field Visits &amp; Outreach</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1141,21 +1045,21 @@
                             </svg>
                         </a>
                         <a href="cv.html"
-                            class="card-hover bg-white text-slate-700 border border-slate-200 px-5 py-3 rounded-xl hover:border-indigo-500 hover:text-indigo-600 transition-all font-medium shadow-md flex items-center gap-2 text-sm sm:text-base">
+                            class="card-hover bg-white text-slate-700 border border-slate-200 px-5 py-3 rounded-xl transition-all font-medium flex items-center gap-2 text-sm sm:text-base">
                             <span>Curriculum Vitae</span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Right Column: Personal Portrait + Live Field Engagement Mosaic -->
-                <div class="lg:col-span-5 flex flex-col items-center gap-5">
-                    <div class="animate-float">
+                <div class="lg:col-span-5 min-w-0 flex flex-col items-center gap-5">
+                    <div class="animate-float flex flex-col items-center gap-3">
                         <div class="relative w-48 h-48 sm:w-56 sm:h-56">
                             <div
-                                class="absolute inset-0 bg-indigo-600 rounded-full blur opacity-20 transform translate-y-4">
+                                class="absolute inset-0 bg-emerald-800 rounded-full blur opacity-15 transform translate-y-4">
                             </div>
                             <div id="image-slider"
-                                class="relative w-full h-full rounded-full border-4 border-white shadow-2xl ring-4 ring-indigo-50 overflow-hidden">
+                                class="relative w-full h-full rounded-full border-4 border-white shadow-xl ring-4 ring-emerald-900/10 overflow-hidden">
                                 <img src="profile.png" alt="Dr. Fue" fetchpriority="high" class="slide-image active">
                                 <img src="profile2.jpg" alt="Dr. Kadeghe Fue" fetchpriority="low" loading="lazy" class="slide-image">
                                 <img src="profile4.png" alt="Dr. Kadeghe Fue Portrait" fetchpriority="low" loading="lazy" class="slide-image">
@@ -1170,29 +1074,32 @@
                                 <img src="drone_tech.jpg" alt="Drone Technology" fetchpriority="low" loading="lazy" class="slide-image">
                             </div>
                         </div>
+                        <span class="font-mono text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-[#173f35] text-[#f8f6ef] shadow-sm">
+                            Tanzania &middot; Working Globally
+                        </span>
                     </div>
 
                     <!-- Mini Field Engagement Preview Strip -->
-                    <div class="w-full max-w-md bg-white/80 backdrop-blur-md rounded-2xl p-3 border border-slate-200/80 shadow-md">
-                        <div class="flex items-center justify-between px-1 mb-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">In the Field with Farmers</span>
-                            <a href="#field-story" class="text-[11px] font-semibold text-indigo-600 hover:underline">12 Stories &rarr;</a>
+                    <div class="w-full max-w-md bg-white/85 backdrop-blur-md rounded-2xl p-3.5 border border-[#d9ddd3] shadow-sm">
+                        <div class="flex items-center justify-between px-1 mb-2.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">In the Field with Farmers</span>
+                            <a href="#field-story" class="text-[11px] font-semibold text-[#173f35] hover:underline">12 Stories &rarr;</a>
                         </div>
                         <div class="grid grid-cols-4 gap-2">
                             <button type="button" data-story-index="0" title="Farmer Community Consultation"
-                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                 <img src="images/field-visits/farmer-community-visit.jpg" alt="Farmer consultation" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             </button>
                             <button type="button" data-story-index="3" title="Crop Health Inspection"
-                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                 <img src="images/field-visits/crop-health-inspection.jpg" alt="Inspecting crops" class="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                             </button>
                             <button type="button" data-story-index="6" title="RTK-GNSS &amp; Orchard Drone"
-                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                 <img src="images/field-visits/drone-rtk-orchard.jpg" alt="Drone and RTK GNSS" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             </button>
                             <button type="button" data-story-index="11" title="EPAL Digital Ag Showcase"
-                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700">
                                 <img src="images/field-visits/epal-tech-demo.jpg" alt="EPAL tech demo" class="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
                             </button>
                         </div>
