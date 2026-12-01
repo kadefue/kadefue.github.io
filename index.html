@@ -227,6 +227,25 @@
             backdrop-filter: blur(4px);
         }
 
+        /* Responsive Portfolio Helpers */
+        .hero-title {
+            font-size: clamp(2.1rem, 1.3rem + 3vw, 3.75rem);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            flex-wrap: balance;
+            gap: 0.5rem;
+        }
+
+        .field-filter-btn.active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
         /* Work Card Styling */
         .work-card {
             position: relative;
@@ -1052,103 +1071,168 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-12 space-y-16">
 
-        <section id="welcome" class="relative">
+        <section id="welcome" class="relative bg-white/65 backdrop-blur-xl rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl border border-white/70 overflow-hidden">
             <div
-                class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob">
+                class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob pointer-events-none">
             </div>
             <div
-                class="absolute top-0 -right-4 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000">
+                class="absolute bottom-0 -right-4 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000 pointer-events-none">
             </div>
 
-            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16 relative z-10">
-
-                <div class="flex-shrink-0 animate-float">
-                    <div class="relative w-56 h-56 md:w-64 md:h-64">
-                        <div
-                            class="absolute inset-0 bg-indigo-600 rounded-full blur opacity-20 transform translate-y-4">
-                        </div>
-
-                        <div id="image-slider"
-                            class="relative w-full h-full rounded-full border-4 border-white shadow-2xl ring-4 ring-indigo-50 overflow-hidden">
-                            <img src="profile.png" alt="Dr. Fue" fetchpriority="high" class="slide-image active">
-                            <img src="profile2.jpg" alt="Dr. Kadeghe Fue" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="profile4.png" alt="Dr. Kadeghe Fue Portrait" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="profile.jpeg" alt="Dr. Kadeghe Fue Speaking" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="profile6.jpg" alt="Dr. Kadeghe Fue Field Research" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="profile8.jpeg" alt="Dr. Kadeghe Fue Leadership" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="profile9.png" alt="Dr. Kadeghe Fue Academic" fetchpriority="low" loading="lazy" class="slide-image">
-                            <!-- Robotics and AI showcase images -->
-                            <img src="robotics1.jpg" alt="Robotics Research" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="ai_demo.jpg" alt="AI Demonstration" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="precision_ag.jpg" alt="Precision Agriculture" fetchpriority="low" loading="lazy" class="slide-image">
-                            <img src="drone_tech.jpg" alt="Drone Technology" fetchpriority="low" loading="lazy" class="slide-image">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-center md:text-left">
-                    <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2 px-3.5 py-1.5 mb-4 text-xs font-semibold tracking-wide text-indigo-700 bg-indigo-50/90 border border-indigo-100 rounded-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+                <div class="lg:col-span-7 min-w-0 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 mb-4 text-xs font-semibold tracking-wide text-indigo-700 bg-indigo-50/90 border border-indigo-100 rounded-full">
                         <span data-i18n="hero.welcome">Personal Portfolio</span>
-                        <span class="text-indigo-300">•</span>
-                        <span>PhD, Agricultural Engineering (UGA)</span>
-                        <span class="text-indigo-300">•</span>
-                        <span>P.Eng (PE11382)</span>
+                        <span class="text-indigo-300">&bull;</span>
+                        <span>PhD (UGA)</span>
+                        <span class="text-indigo-300">&bull;</span>
+                        <span>Registered P.Eng (PE11382)</span>
                     </div>
-                    <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-4 leading-tight">
-                        Dr. Kadeghe <br class="hidden md:block"> <span class="text-indigo-600">Goodluck Fue</span> <span
-                            class="text-slate-600 text-2xl md:text-4xl font-bold block sm:inline">(PhD, P.Eng PE11382)</span>
+                    <h1 class="hero-title font-extrabold text-slate-900 tracking-tight mb-4 leading-tight">
+                        Dr. Kadeghe <span class="text-indigo-600">Goodluck Fue</span>
                     </h1>
-                    <p class="text-lg md:text-xl text-slate-600 font-medium mb-5 leading-relaxed max-w-2xl">
-                        <span data-i18n="hero.role">Senior Lecturer and Registered Professional Engineer (PE11382) with 15+ years of engineering and research experience bridging enterprise software, AI, and field-ready agricultural systems.</span>
-                        <br>
-                        <span data-i18n="hero.description">Research focus:</span>
+                    <p class="text-base sm:text-lg text-slate-600 font-medium mb-5 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <span data-i18n="hero.role">Senior Lecturer at Sokoine University of Agriculture (SUA) &amp; Registered Professional Engineer with 15+ years of experience uniting software systems, AI, and robotics with hands-on farmer field engagement.</span>
+                        <br class="hidden sm:inline">
+                        <span data-i18n="hero.description">Core pillars:</span>
                         <span data-i18n="hero.precision_ag"
-                            class="text-indigo-600 font-bold bg-indigo-50 px-1 rounded">Precision Agriculture</span>,
+                            class="text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">Precision Agriculture</span>,
                         <span data-i18n="hero.modeling"
-                            class="text-indigo-600 font-bold bg-indigo-50 px-1 rounded">Modeling &amp; Simulation</span>,
+                            class="text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">Modeling &amp; Simulation</span>,
                         <span data-i18n="hero.geospatial"
-                            class="text-indigo-600 font-bold bg-indigo-50 px-1 rounded">Geospatial Software Engineering</span>,
+                            class="text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">Geospatial Software</span>,
                         <span data-i18n="hero.robotics"
-                            class="text-indigo-600 font-bold bg-indigo-50 px-1 rounded">Robotics</span>,
-                        <span data-i18n="hero.ai" class="text-indigo-600 font-bold bg-indigo-50 px-1 rounded">Artificial
-                            Intelligence</span>.
+                            class="text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">Robotics</span> &amp;
+                        <span data-i18n="hero.ai" class="text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">AI</span>.
                     </p>
 
-                    <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-7">
-                        <span class="px-3 py-1 rounded-lg bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">EPAL &amp; YEESI Lab Lead</span>
-                        <span class="px-3 py-1 rounded-lg bg-white/80 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">UNESCO-IRCAI AI Awardee</span>
-                        <span class="px-3 py-1 rounded-lg bg-emerald-50/90 border border-emerald-200 text-xs font-semibold text-emerald-800 shadow-sm">Farmer-Centered Field Engineering</span>
+                    <div class="tag-row justify-center lg:justify-start mb-7">
+                        <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">PI: EPAL &amp; YEESI Lab</span>
+                        <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">UNESCO-IRCAI AI Winner</span>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 shadow-sm">Research &middot; Teaching &middot; Farmer Outreach</span>
                     </div>
 
-                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
                         <a href="about.html"
-                            class="card-hover bg-indigo-600 text-white px-7 py-3.5 rounded-xl hover:bg-indigo-700 transition-all font-semibold shadow-lg shadow-indigo-200 flex items-center gap-2">
-                            <span data-i18n="hero.more_about">More About Me</span>
+                            class="card-hover bg-indigo-600 text-white px-6 py-3.5 rounded-xl hover:bg-indigo-700 transition-all font-semibold shadow-lg shadow-indigo-200 flex items-center gap-2 text-sm sm:text-base">
+                            <span data-i18n="hero.more_about">Biography &amp; Credentials</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                             </svg>
                         </a>
                         <a href="#field-story"
-                            class="card-hover bg-emerald-600 text-white px-7 py-3.5 rounded-xl hover:bg-emerald-700 transition-all font-semibold shadow-lg shadow-emerald-200 flex items-center gap-2">
-                            <span>Field Visits &amp; Story</span>
+                            class="card-hover bg-emerald-600 text-white px-6 py-3.5 rounded-xl hover:bg-emerald-700 transition-all font-semibold shadow-lg shadow-emerald-200 flex items-center gap-2 text-sm sm:text-base">
+                            <span>Field Visits &amp; Outreach</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
                             </svg>
                         </a>
-                        <a href="research.html"
-                            class="card-hover bg-white text-slate-700 border border-slate-200 px-7 py-3.5 rounded-xl hover:border-indigo-500 hover:text-indigo-600 transition-all font-medium shadow-lg shadow-indigo-100 flex items-center gap-2">
-                            <span data-i18n="hero.view_research">View Research</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l2.414 2.414a2 2 0 00.586 1.414l2.414 2.414a2 2 0 00.586 1.414l2.414 2.414">
-                                </path>
-                            </svg>
+                        <a href="cv.html"
+                            class="card-hover bg-white text-slate-700 border border-slate-200 px-6 py-3.5 rounded-xl hover:border-indigo-500 hover:text-indigo-600 transition-all font-medium shadow-md flex items-center gap-2 text-sm sm:text-base">
+                            <span>Curriculum Vitae</span>
                         </a>
                     </div>
                 </div>
+
+                <!-- Right Column: Personal Portrait + Live Field Engagement Mosaic -->
+                <div class="lg:col-span-5 flex flex-col items-center gap-5">
+                    <div class="animate-float">
+                        <div class="relative w-48 h-48 sm:w-56 sm:h-56">
+                            <div
+                                class="absolute inset-0 bg-indigo-600 rounded-full blur opacity-20 transform translate-y-4">
+                            </div>
+                            <div id="image-slider"
+                                class="relative w-full h-full rounded-full border-4 border-white shadow-2xl ring-4 ring-indigo-50 overflow-hidden">
+                                <img src="profile.png" alt="Dr. Fue" fetchpriority="high" class="slide-image active">
+                                <img src="profile2.jpg" alt="Dr. Kadeghe Fue" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="profile4.png" alt="Dr. Kadeghe Fue Portrait" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="profile.jpeg" alt="Dr. Kadeghe Fue Speaking" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="profile6.jpg" alt="Dr. Kadeghe Fue Field Research" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="profile8.jpeg" alt="Dr. Kadeghe Fue Leadership" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="profile9.png" alt="Dr. Kadeghe Fue Academic" fetchpriority="low" loading="lazy" class="slide-image">
+                                <!-- Robotics and AI showcase images -->
+                                <img src="robotics1.jpg" alt="Robotics Research" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="ai_demo.jpg" alt="AI Demonstration" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="precision_ag.jpg" alt="Precision Agriculture" fetchpriority="low" loading="lazy" class="slide-image">
+                                <img src="drone_tech.jpg" alt="Drone Technology" fetchpriority="low" loading="lazy" class="slide-image">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Field Engagement Preview Strip -->
+                    <div class="w-full max-w-md bg-white/80 backdrop-blur-md rounded-2xl p-3 border border-slate-200/80 shadow-md">
+                        <div class="flex items-center justify-between px-1 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">In the Field with Farmers</span>
+                            <a href="#field-story" class="text-[11px] font-semibold text-indigo-600 hover:underline">12 Stories &rarr;</a>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button type="button" data-story-index="0" title="Farmer Community Consultation"
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <img src="images/field-visits/farmer-community-visit.jpg" alt="Farmer consultation" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </button>
+                            <button type="button" data-story-index="3" title="Crop Health Inspection"
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <img src="images/field-visits/crop-health-inspection.jpg" alt="Inspecting crops" class="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                            </button>
+                            <button type="button" data-story-index="6" title="RTK-GNSS &amp; Orchard Drone"
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <img src="images/field-visits/drone-rtk-orchard.jpg" alt="Drone and RTK GNSS" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            </button>
+                            <button type="button" data-story-index="11" title="EPAL Digital Ag Showcase"
+                                class="story-card group rounded-lg overflow-hidden aspect-[4/3] bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <img src="images/field-visits/epal-tech-demo.jpg" alt="EPAL tech demo" class="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <!-- PORTFOLIO PILLARS: RESEARCH, TEACHING & OUTREACH -->
+        <section id="pillars" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="research.html"
+                class="card-hover group bg-white/75 backdrop-blur-lg rounded-2xl shadow-lg border border-white/70 overflow-hidden flex flex-col">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-900 relative">
+                    <img src="images/field-visits/drone-rtk-orchard.jpg" alt="Precision Agriculture & Robotics Research" loading="lazy"
+                        class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-600/90 text-white shadow">Research</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h2 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">Research &amp; Innovation</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">57+ peer-reviewed publications and funded projects in GeoAI, autonomous agricultural robotics, yield forecasting (TanPredikt), and smart irrigation (NAISS-GAI).</p>
+                    <span class="mt-4 text-xs font-bold text-indigo-600 inline-flex items-center gap-1">Explore Research &amp; Grants &rarr;</span>
+                </div>
+            </a>
+
+            <a href="teaching.html"
+                class="card-hover group bg-white/75 backdrop-blur-lg rounded-2xl shadow-lg border border-white/70 overflow-hidden flex flex-col">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-900 relative">
+                    <img src="images/field-visits/field-data-discussion.jpg" alt="Teaching & Student Field Mentorship" loading="lazy"
+                        class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-600/90 text-white shadow">Teaching</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h2 class="text-xl font-bold text-slate-900 group-hover:text-purple-600 transition-colors mb-2">Teaching &amp; Mentorship</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">Training BSc, MSc, and PhD engineers in AI, IoT, GIS, embedded systems, and agricultural modeling—connecting open course notes directly to field practice.</p>
+                    <span class="mt-4 text-xs font-bold text-purple-600 inline-flex items-center gap-1">View Courses &amp; Notes &rarr;</span>
+                </div>
+            </a>
+
+            <a href="#field-story"
+                class="card-hover group bg-white/75 backdrop-blur-lg rounded-2xl shadow-lg border border-white/70 overflow-hidden flex flex-col">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-900 relative">
+                    <img src="images/field-visits/farmer-community-visit.jpg" alt="Farmer Outreach & Community Engagement" loading="lazy"
+                        class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-600/90 text-white shadow">Outreach</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h2 class="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2">Outreach &amp; Farmer Visits</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed flex-1">Co-designing precision agriculture with smallholder irrigation cooperatives, block farms, and extension teams across Morogoro, Dodoma, and East Africa.</p>
+                    <span class="mt-4 text-xs font-bold text-emerald-600 inline-flex items-center gap-1">Read the Field Story &rarr;</span>
+                </div>
+            </a>
         </section>
 
         <section id="focus" class="bg-white/70 backdrop-blur-lg p-8 md:p-12 rounded-3xl shadow-xl border border-white/50">
@@ -1213,23 +1297,49 @@
         <!-- FIELD STORY: FROM LAB TO FARMER -->
         <section id="field-story"
             class="bg-white/70 backdrop-blur-lg rounded-3xl p-8 md:p-12 shadow-xl border border-white/50">
-            <div class="max-w-3xl mb-10">
-                <div
-                    class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-emerald-700 uppercase bg-emerald-100 rounded-full">
-                    Field Visits &amp; Farmer Engagement
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div class="max-w-3xl">
+                    <div
+                        class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-emerald-700 uppercase bg-emerald-100 rounded-full">
+                        Outreach &amp; Field Engagement
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                        From Lab to Field: Precision Agriculture in Action
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+                        Technology only transforms agriculture when it works in the soil alongside the people who grow our food. Across Tanzania's farming communities—from smallholder irrigation cooperatives in Morogoro to block farms in Dodoma—Dr. Kadeghe Fue bridges engineering research and everyday farming through four connected stages.
+                    </p>
                 </div>
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                    From Lab to Field: Precision Agriculture in Action
-                </h2>
-                <p class="text-slate-600 leading-relaxed text-base md:text-lg">
-                    Technology only transforms agriculture when it works in the soil alongside the people who grow our food. Across Tanzania's farming communities—from smallholder irrigation cooperatives in Morogoro to block farms in Dodoma—Dr. Kadeghe Fue bridges engineering research and everyday farming through four connected stages.
-                </p>
+
+                <!-- Interactive Chapter Filter Controls -->
+                <div class="tag-row flex-shrink-0" role="group" aria-label="Filter field visits by chapter">
+                    <button type="button" data-chapter-filter="all"
+                        class="field-filter-btn active px-3.5 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition-colors">
+                        All Chapters (12)
+                    </button>
+                    <button type="button" data-chapter-filter="ch1"
+                        class="field-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition-colors">
+                        Farmer Outreach
+                    </button>
+                    <button type="button" data-chapter-filter="ch2"
+                        class="field-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition-colors">
+                        Crop &amp; Irrigation
+                    </button>
+                    <button type="button" data-chapter-filter="ch3"
+                        class="field-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition-colors">
+                        Drones &amp; Robotics
+                    </button>
+                    <button type="button" data-chapter-filter="ch4"
+                        class="field-filter-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition-colors">
+                        Data &amp; Co-Design
+                    </button>
+                </div>
             </div>
 
             <!-- 4-Chapter Story Arc -->
-            <div class="space-y-10">
+            <div class="space-y-8">
                 <!-- Chapter 1 -->
-                <div class="bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
+                <div data-chapter-panel="ch1" class="field-chapter-panel bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Chapter 01</span>
@@ -1275,7 +1385,7 @@
                 </div>
 
                 <!-- Chapter 2 -->
-                <div class="bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
+                <div data-chapter-panel="ch2" class="field-chapter-panel bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Chapter 02</span>
@@ -1321,7 +1431,7 @@
                 </div>
 
                 <!-- Chapter 3 -->
-                <div class="bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
+                <div data-chapter-panel="ch3" class="field-chapter-panel bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Chapter 03</span>
@@ -1377,7 +1487,7 @@
                 </div>
 
                 <!-- Chapter 4 -->
-                <div class="bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
+                <div data-chapter-panel="ch4" class="field-chapter-panel bg-white/60 rounded-2xl p-6 md:p-8 border border-slate-100 shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Chapter 04</span>
@@ -2282,46 +2392,55 @@
             </div>
         </section>
 
-        <section id="explore" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section id="explore" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <a href="about.html"
                 class="card-hover group block bg-white/50 backdrop-blur-lg rounded-2xl shadow-xl border border-white/50 overflow-hidden">
-                <div class="h-32 w-full overflow-hidden bg-slate-100">
-                    <img src="profile6.jpg" alt="Dr. Kadeghe Fue Biography" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img src="profile6.jpg" alt="Dr. Kadeghe Fue Biography" loading="lazy" class="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6">
                     <h3 data-i18n="section_titles.biography"
-                        class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">
+                        class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">
                         Biography</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Learn more about my professional journey, biography,
-                        and engineering expertise.</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">Professional journey, academic credentials, and engineering leadership.</p>
                 </div>
             </a>
 
             <a href="research.html"
                 class="card-hover group block bg-white/50 backdrop-blur-lg rounded-2xl shadow-xl border border-white/50 overflow-hidden">
-                <div class="h-32 w-full overflow-hidden bg-slate-100">
-                    <img src="images/field-visits/drone-rtk-orchard.jpg" alt="Research & Robotics in the Field" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img src="images/field-visits/drone-rtk-orchard.jpg" alt="Research & Robotics in the Field" loading="lazy" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6">
                     <h3 data-i18n="section_titles.research"
-                        class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">Research
+                        class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">Research
                     </h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Explore my current and past research projects in AI,
-                        robotics, and agriculture.</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">Funded projects in precision agriculture, robotics, GeoAI, and irrigation.</p>
                 </div>
             </a>
 
-            <a href="publications.html"
+            <a href="teaching.html"
                 class="card-hover group block bg-white/50 backdrop-blur-lg rounded-2xl shadow-xl border border-white/50 overflow-hidden">
-                <div class="h-32 w-full overflow-hidden bg-slate-100">
-                    <img src="profile9.png" alt="Publications & Impact" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img src="images/field-visits/field-data-discussion.jpg" alt="Teaching & Course Notes" loading="lazy" class="block w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-6">
-                    <h3 data-i18n="section_titles.publications"
-                        class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">
-                        Publications</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">View my complete list of peer-reviewed journal
-                        articles, citation metrics, and papers.</p>
+                    <h3 data-i18n="nav.teaching"
+                        class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">
+                        Teaching &amp; Courses</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Open lecture notes, MSc/PhD mentorship, and hands-on field engineering labs.</p>
+                </div>
+            </a>
+
+            <a href="news.html"
+                class="card-hover group block bg-white/50 backdrop-blur-lg rounded-2xl shadow-xl border border-white/50 overflow-hidden">
+                <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img src="images/field-visits/epal-tech-demo.jpg" alt="Outreach & Field Dispatches" loading="lazy" class="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 mb-2 transition-colors">
+                        Outreach &amp; News</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Farmer field dispatches, conferences, media coverage, and community impact.</p>
                 </div>
             </a>
         </section>
@@ -2529,6 +2648,20 @@
 
             dialog.addEventListener('close', () => {
                 dialog.returnValue = '';
+            });
+
+            // Interactive chapter filtering for Field Visits section
+            const filterButtons = document.querySelectorAll('.field-filter-btn[data-chapter-filter]');
+            const chapterPanels = document.querySelectorAll('.field-chapter-panel[data-chapter-panel]');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.chapterFilter;
+                    filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+                    chapterPanels.forEach(panel => {
+                        const show = target === 'all' || panel.dataset.chapterPanel === target;
+                        panel.classList.toggle('hidden', !show);
+                    });
+                });
             });
 
             // Fallback for browsers without closedby="any" support (e.g., Safari)
